@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Venue Details · EverafterEvents</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      rel="shortcut icon"
+      href="img/favicon.png"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav container">
+        <a href="index.html" class="logo">Everafter<span>Events</span></a>
+        <div class="navbar" id="navbar">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#service">Services</a>
+          <a href="index.html#about">About</a>
+          <a href="venue.html">Venues</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.html">Profile</a>
+        </div>
+        <button id="open-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        <button id="close-menu-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="venue-details-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> &gt;
+          <a href="venue.html">Venues</a> &gt; Radisson Blu Convention Center
+        </div>
+        <h1>Radisson Blu Convention Center</h1>
+        <p>Dhaka's Premier Wedding Venue</p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="venue-details-page">
+      <div class="container">
+        <div class="venue-details-main">
+          <!-- Image -->
+          <div class="venue-details-image">
+            <img
+              src="img/conventionhall.avif"
+              alt="Radisson Blu Convention Center"
+            />
+            <div class="venue-name-overlay">
+              <h2>Radisson Blu Convention Center</h2>
+              <p><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</p>
+            </div>
+          </div>
+
+          <!-- Grid: Left & Right -->
+          <div class="venue-details-grid">
+            <!-- LEFT: Price & Facilities -->
+            <div class="venue-left">
+              <div class="price-section">
+                <div class="price">$5,000 <span>starting from</span></div>
+                <p class="price-note">
+                  <i class="fas fa-info-circle"></i> Price varies based on guest
+                  count and package selection
+                </p>
+                <div class="badge-group">
+                  <span class="badge guests"
+                    ><i class="fas fa-users"></i> Up to 1000 guests</span
+                  >
+                </div>
+              </div>
+
+              <div class="facilities-section">
+                <h3>
+                  <i class="fas fa-concierge-bell"></i> Facilities &amp;
+                  Amenities
+                </h3>
+                <div class="facilities-grid">
+                  <div class="facility-item">
+                    <i class="fas fa-wifi"></i> Free Wi-Fi
+                  </div>
+                  <div class="facility-item">
+                    <i class="fas fa-parking"></i> Free Parking
+                  </div>
+                  <div class="facility-item">
+                    <i class="fas fa-wheelchair"></i> Wheelchair Access
+                  </div>
+                  <div class="facility-item">
+                    <i class="fas fa-utensils"></i> In-House Catering
+                  </div>
+                  <div class="facility-item">
+                    <i class="fas fa-music"></i> Sound System
+                  </div>
+                  <div class="facility-item">
+                    <i class="fas fa-video"></i> Projector &amp; Screen
+                  </div>
+                  <div class="facility-item">
+                    <i class="fas fa-couch"></i> Lounge Area
+                  </div>
+                  <div class="facility-item">
+                    <i class="fas fa-restroom"></i> Restrooms
+                  </div>
+                  <div class="facility-item">
+                    <i class="fas fa-snowflake"></i> Air Conditioning
+                  </div>
+                  <div class="facility-item">
+                    <i class="fas fa-shield-alt"></i> Security
+                  </div>
+                  <div class="facility-item">
+                    <i class="fas fa-glass-cheers"></i> Bar Service
+                  </div>
+                  <div class="facility-item">
+                    <i class="fas fa-camera"></i> Photo-Friendly
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Choose Date first, then Booked Dates -->
+            <div class="venue-right">
+              <!-- Date Selector with Native HTML5 Validation -->
+              <div class="date-selector">
+                <h4>
+                  <i class="fas fa-calendar-plus"></i> Choose Your Wedding Date
+                  <span class="required-star">*</span>
+                </h4>
+                <form action="service-booking.html" method="GET">
+                  <input
+                    type="date"
+                    id="wedding-date"
+                    name="wedding_date"
+                    required
+                    min="2024-07-01"
+                  />
+                  <p class="form-hint">
+                    <i class="fas fa-info-circle"></i>
+                    <span class="required-text">* Required</span> — Please
+                    select a date to proceed
+                  </p>
+                  <button type="submit" class="btn book-btn">
+                    <i class="fas fa-check-circle"></i> Book This Venue
+                  </button>
+                </form>
+                <p class="secure-note">
+                  <i class="fas fa-lock"></i> Secure booking with 30% deposit
+                </p>
+              </div>
+
+              <!-- Booked Dates (Second) -->
+              <div class="booked-dates">
+                <h4>
+                  <i class="fas fa-calendar-times"></i> Already Booked Dates
+                </h4>
+                <div class="date-list">
+                  <span class="date-tag">15 June 2024</span>
+                  <span class="date-tag">22 June 2024</span>
+                  <span class="date-tag">30 June 2024</span>
+                  <span class="date-tag">5 July 2024</span>
+                  <span class="date-tag">12 July 2024</span>
+                  <span class="date-tag">20 July 2024</span>
+                  <span class="date-tag">3 August 2024</span>
+                  <span class="date-tag">10 August 2024</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Map -->
+          <div class="venue-location">
+            <h3><i class="fas fa-map-pin"></i> Location</h3>
+            <div class="map-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3737676.8640466216!2d85.7946251875!3d23.8159297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c6feb6c1b7b1%3A0x76350c55ebc50c34!2sRadisson%20Blu%20Water%20Garden%20Hotel%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1784907820383!5m2!1sen!2sbd"
+                width="600"
+                height="450"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              >
+              </iframe>
+            </div>
+            <div class="location-address">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Radisson Blu Convention Center, Dhaka, Bangladesh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer-contacts">
+      <div class="container">
+        <div class="footer-contact-info">
+          <div class="footer-contact-card">
+            <h3>Everafter Events</h3>
+            <p><i class="fas fa-envelope"></i> Mahdihaque.24@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +880 1310 692122</p>
+            <p><i class="fas fa-map-marker-alt"></i> Sylhet, Bangladesh</p>
+          </div>
+          <div class="footer-contact-card">
+            <h3>Quick Links</h3>
+            <a href="index.html#home">Home</a>
+            <a href="index.html#service">Services</a>
+            <a href="index.html#about">About</a>
+            <a href="venue.html">Venues</a>
+            <a href="contact.html">Contact</a>
+            <a href="profile.html">Profile</a>
+          </div>
+          <div class="footer-contact-card">
+            <h3>Newsletter</h3>
+            <p>Subscribe for wedding tips and special offers</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Your Email" required />
+              <button type="submit" class="btn">Subscribe</button>
+            </form>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          &copy; 2024 EverafterEvents. All Rights Reserved by
+          <a href="#">Tahmid Haque Mahdi</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

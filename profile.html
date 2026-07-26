@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile · EverafterEvents</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      rel="shortcut icon"
+      href="img/favicon.png"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .profile-page {
+        padding: 40px 0 80px;
+      }
+      .profile-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      /* Profile Card */
+      .profile-card {
+        background: var(--white, #fff);
+        border-radius: 20px;
+        box-shadow: var(--shadow, 0 5px 15px rgba(0, 0, 0, 0.1));
+        overflow: hidden;
+        margin-bottom: 40px;
+      }
+      .profile-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary, #8e44ad),
+          var(--accent, #e84393)
+        );
+        padding: 40px 30px 30px;
+        color: white;
+        text-align: center;
+        position: relative;
+      }
+      .profile-header .avatar-wrapper {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 15px;
+        border-radius: 50%;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .profile-header .avatar-wrapper:hover {
+        border-color: rgba(255, 255, 255, 0.6);
+      }
+      .profile-header .avatar-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .profile-header .avatar-wrapper .avatar-placeholder {
+        font-size: 3.5rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .profile-header .avatar-wrapper .avatar-upload-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        padding: 8px;
+        font-size: 0.7rem;
+        text-align: center;
+        opacity: 0;
+        transition: 0.3s;
+      }
+      .profile-header .avatar-wrapper:hover .avatar-upload-overlay {
+        opacity: 1;
+      }
+      .profile-header .avatar-wrapper input[type="file"] {
+        display: none;
+      }
+      .profile-header h2 {
+        color: white;
+        margin-bottom: 5px;
+        font-size: 1.5rem;
+      }
+      .profile-header p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.95rem;
+      }
+      .profile-header .profile-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 4px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        margin-top: 8px;
+      }
+
+      /* Profile Body */
+      .profile-body {
+        padding: 30px;
+      }
+      .profile-body .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--dark, #333);
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+      }
+      .profile-body .section-title i {
+        color: var(--primary, #8e44ad);
+        margin-right: 8px;
+      }
+      .profile-body .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .profile-body .info-group {
+        margin-bottom: 5px;
+      }
+      .profile-body .info-group label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+      .profile-body .info-group .info-value {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border: 2px solid transparent;
+        transition: 0.3s;
+        min-height: 44px;
+      }
+      .profile-body .info-group .info-value.editing {
+        background: white;
+        border-color: var(--primary, #8e44ad);
+        box-shadow: 0 0 0 4px rgba(142, 68, 173, 0.1);
+      }
+      .profile-body .info-group .info-value span {
+        color: var(--dark, #333);
+        font-size: 0.95rem;
+        flex: 1;
+      }
+      .profile-body .info-group .info-value input,
+      .profile-body .info-group .info-value select {
+        width: 100%;
+        padding: 6px 0;
+        border: none;
+        background: transparent;
+        font-size: 0.95rem;
+        font-family: "Poppins", sans-serif;
+        color: var(--dark, #333);
+        outline: none;
+      }
+      .profile-body .info-group .info-value input:disabled {
+        color: var(--dark, #333);
+        cursor: default;
+      }
+      .profile-body .info-group .info-value .edit-btn {
+        color: #bbb;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 0.85rem;
+        padding: 5px;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .profile-body .info-group .info-value .edit-btn:hover {
+        background: #f0f0f0;
+        color: var(--primary, #8e44ad);
+      }
+      .profile-body .info-group .info-value .edit-btn.active {
+        color: #27ae60;
+        background: #e8f8e8;
+      }
+      .profile-body .info-group .info-value .edit-btn.save-btn {
+        color: white;
+        background: #27ae60;
+      }
+      .profile-body .info-group .info-value .edit-btn.save-btn:hover {
+        background: #219a52;
+      }
+
+      .profile-actions {
+        padding: 20px 30px 30px;
+        display: flex;
+        gap: 15px;
+        border-top: 1px solid #f0f0f0;
+        flex-wrap: wrap;
+      }
+      .profile-actions .btn {
+        flex: 1;
+        text-align: center;
+        min-width: 120px;
+      }
+      .profile-actions .btn-secondary {
+        background: #e0e0e0;
+        color: #555;
+      }
+      .profile-actions .btn-secondary:hover {
+        background: #d0d0d0;
+      }
+
+      /* Receipt Cards */
+      .receipt-card .receipt-header {
+        cursor: pointer;
+        user-select: none;
+      }
+      .receipt-card .receipt-header .toggle-icon {
+        transition: transform 0.3s ease;
+        margin-left: 10px;
+      }
+      .receipt-card.active .receipt-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+      .receipt-card .receipt-body,
+      .receipt-card .receipt-footer {
+        display: none;
+      }
+      .receipt-card.active .receipt-body,
+      .receipt-card.active .receipt-footer {
+        display: block;
+      }
+      .receipt-card .receipt-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 25px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #e8e8e8;
+      }
+      .receipt-card .receipt-header .receipt-title {
+        font-weight: 600;
+        color: var(--dark, #333);
+      }
+      .receipt-card .receipt-header .receipt-title i {
+        color: var(--primary, #8e44ad);
+        margin-right: 8px;
+      }
+      .receipt-card .receipt-header .receipt-date {
+        font-size: 0.8rem;
+        color: #999;
+      }
+      .receipt-card .receipt-body {
+        padding: 20px 25px;
+      }
+      .receipt-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #f5f5f5;
+        font-size: 0.9rem;
+      }
+      .receipt-item:last-child {
+        border-bottom: none;
+      }
+      .receipt-item .receipt-name {
+        color: var(--dark, #333);
+      }
+      .receipt-item .receipt-price {
+        color: var(--primary, #8e44ad);
+        font-weight: 600;
+      }
+      .receipt-total {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0 10px;
+        border-top: 2px solid var(--primary, #8e44ad);
+        margin-top: 10px;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+      .receipt-total .total-label {
+        color: var(--dark, #333);
+      }
+      .receipt-total .total-price {
+        color: var(--primary, #8e44ad);
+      }
+      .receipt-footer {
+        padding: 15px 25px;
+        background: #fafafa;
+        border-top: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .receipt-footer .receipt-status {
+        padding: 4px 15px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .receipt-footer .receipt-status.confirmed {
+        background: #e8f8e8;
+        color: #27ae60;
+      }
+      .receipt-footer .receipt-status.pending {
+        background: #fff3cd;
+        color: #856404;
+      }
+      .receipt-footer .receipt-status.completed {
+        background: #d1ecf1;
+        color: #0c5460;
+      }
+      .receipt-footer .receipt-status.cancelled {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      .receipt-footer .receipt-deposit {
+        font-size: 0.85rem;
+        color: #666;
+      }
+      .receipt-footer .receipt-deposit strong {
+        color: var(--primary, #8e44ad);
+      }
+
+      @media (max-width: 768px) {
+        .profile-body .info-grid {
+          grid-template-columns: 1fr;
+        }
+        .profile-actions {
+          flex-direction: column;
+        }
+        .profile-actions .btn {
+          width: 100%;
+        }
+        .profile-header .avatar-wrapper {
+          width: 90px;
+          height: 90px;
+        }
+        .profile-header .avatar-wrapper .avatar-placeholder {
+          font-size: 2.5rem;
+        }
+        .receipt-card .receipt-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 5px;
+        }
+        .receipt-footer {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav container">
+        <a href="index.html" class="logo">Everafter<span>Events</span></a>
+        <div class="navbar" id="navbar">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#service">Services</a>
+          <a href="index.html#about">About</a>
+          <a href="venue.html">Venues</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <button id="open-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        <button id="close-menu-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </nav>
+
+    <section class="page-hero">
+      <div class="container">
+        <h1>My Profile</h1>
+        <p>View and manage your wedding planning details</p>
+      </div>
+    </section>
+
+    <section class="profile-page">
+      <div class="container">
+        <div class="profile-container">
+          <!-- Profile Card -->
+          <div class="profile-card">
+            <div class="profile-header">
+              <div
+                class="avatar-wrapper"
+                onclick="document.getElementById('avatar-upload').click()"
+              >
+                <img
+                  id="profile-avatar"
+                  src=""
+                  alt="Profile Photo"
+                  style="display: none"
+                />
+                <span class="avatar-placeholder" id="avatar-placeholder"
+                  >👩‍❤️‍👨</span
+                >
+                <div class="avatar-upload-overlay">
+                  <i class="fas fa-camera"></i> Change Photo
+                </div>
+                <input type="file" id="avatar-upload" accept="image/*" />
+              </div>
+              <h2 id="display-name">Raj</h2>
+              <p id="display-email">raj@email.com</p>
+            </div>
+
+            <div class="profile-body">
+              <div class="info-grid">
+                <div class="info-group">
+                  <label>Full Name</label>
+                  <div class="info-value" id="field-full-name">
+                    <span id="full-name-text">Raj</span>
+                    <input
+                      type="text"
+                      id="full-name-input"
+                      value="Raj"
+                      style="display: none"
+                    />
+                    <button class="edit-btn" onclick="toggleEdit('full-name')">
+                      <i class="fas fa-pen"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="info-group">
+                  <label>Email Address</label>
+                  <div class="info-value" id="field-email">
+                    <span id="email-text">raj@email.com</span>
+                    <input
+                      type="email"
+                      id="email-input"
+                      value="raj@email.com"
+                      style="display: none"
+                    />
+                    <button class="edit-btn" onclick="toggleEdit('email')">
+                      <i class="fas fa-pen"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="info-group">
+                  <label>Phone Number</label>
+                  <div class="info-value" id="field-phone">
+                    <span id="phone-text">+880 1XXX-XXXXXX</span>
+                    <input
+                      type="tel"
+                      id="phone-input"
+                      value="+880 1XXX-XXXXXX"
+                      style="display: none"
+                    />
+                    <button class="edit-btn" onclick="toggleEdit('phone')">
+                      <i class="fas fa-pen"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="info-group">
+                  <label>Location</label>
+                  <div class="info-value" id="field-location">
+                    <span id="location-text">Sylhet, Bangladesh</span>
+                    <input
+                      type="text"
+                      id="location-input"
+                      value="Sylhet, Bangladesh"
+                      style="display: none"
+                    />
+                    <button
+                      class="edit-btn"
+                      onclick="toggleEdit('location')"
+                    >
+                      <i class="fas fa-pen"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <button class="btn btn-secondary" onclick="cancelEdit()">
+                <i class="fas fa-times"></i> Cancel
+              </button>
+              <button class="btn" onclick="saveProfile()">
+                <i class="fas fa-save"></i> Save Changes
+              </button>
+            </div>
+          </div>
+
+          <!-- Receipts Section -->
+          <div class="receipts-section">
+            <div class="section-header">
+              <h3><i class="fas fa-receipt"></i> My Bookings</h3>
+              <span class="receipt-count" id="receipt-count">2 bookings</span>
+            </div>
+
+            <!-- Receipt Card 1 -->
+            <div class="receipt-card">
+              <div class="receipt-header" onclick="toggleReceipt(this)">
+                <span class="receipt-title">
+                  <i class="fas fa-calendar-check"></i> Individual Services
+                  Package
+                  <span class="toggle-icon"
+                    ><i class="fas fa-chevron-down"></i
+                  ></span>
+                </span>
+                <span class="receipt-date"
+                  ><i class="far fa-clock"></i> Booked: 15 May 2024</span
+                >
+              </div>
+              <div class="receipt-body">
+                <div class="receipt-item">
+                  <span class="receipt-name"
+                    ><i class="fa-solid fa-location-dot"></i> Radisson Blu Convention Center</span
+                  >
+                  <span class="receipt-price">$5,000</span>
+                </div>
+                <div class="receipt-item">
+                  <span class="receipt-name"><i class="fa-solid fa-camera"></i> Photography</span>
+                  <span class="receipt-price">$800</span>
+                </div>
+                <div class="receipt-item">
+                  <span class="receipt-name"><i class="fa-solid fa-video"></i> Videography</span>
+                  <span class="receipt-price">$600</span>
+                </div>
+                <div class="receipt-item">
+                  <span class="receipt-name"><i class="fa-solid fa-brush"></i> Beauty &amp; Makeup</span>
+                  <span class="receipt-price">$400</span>
+                </div>
+                <div class="receipt-item">
+                  <span class="receipt-name"><i class="fa-solid fa-spa"></i> Wedding Flowers</span>
+                  <span class="receipt-price">$500</span>
+                </div>
+                <div class="receipt-item">
+                  <span class="receipt-name"><i class="fa-solid fa-birthday-cake"></i> Wedding Cake</span>
+                  <span class="receipt-price">$350</span>
+                </div>
+                <div class="receipt-total">
+                  <span class="total-label">Total</span>
+                  <span class="total-price">$7,650</span>
+                </div>
+              </div>
+              <div class="receipt-footer">
+                <span class="receipt-status confirmed">Confirmed</span>
+                <span class="receipt-deposit"
+                  >Deposit: <strong>$2,295</strong></span
+                >
+                <span style="font-size: 0.75rem">#INV-2024-001</span>
+              </div>
+            </div>
+
+            <!-- Receipt Card 2 -->
+            <div class="receipt-card">
+              <div class="receipt-header" onclick="toggleReceipt(this)">
+                <span class="receipt-title">
+                  <i class="fas fa-calendar-check"></i> Full Planning Package
+                  <span class="toggle-icon"
+                    ><i class="fas fa-chevron-down"></i
+                  ></span>
+                </span>
+                <span class="receipt-date"
+                  ><i class="far fa-clock"></i> Booked: 20 June 2024</span
+                >
+              </div>
+              <div class="receipt-body">
+                <div class="receipt-item">
+                  <span class="receipt-name"><i class="fa-solid fa-list-check"></i> Full Wedding Planning</span>
+                  <span class="receipt-price">$3,500</span>
+                </div>
+                <div class="receipt-item">
+                  <span class="receipt-name"><i class="fa-solid fa-location-dot"></i> Grand Sultan Banquet</span>
+                  <span class="receipt-price">$3,000</span>
+                </div>
+                <div class="receipt-total">
+                  <span class="total-label">Total</span>
+                  <span class="total-price">$6,500</span>
+                </div>
+              </div>
+              <div class="receipt-footer">
+                <span class="receipt-status pending">Pending</span>
+                <span class="receipt-deposit"
+                  >Deposit: <strong>$1,950</strong></span
+                >
+                <span style="font-size: 0.75rem">#INV-2024-002</span>
+              </div>
+            </div>
+
+            <!-- No receipts message (hidden by default) -->
+            <div class="no-receipts" id="no-receipts" style="display: none">
+              <i class="fas fa-receipt"></i>
+              <h4>No Bookings Yet</h4>
+              <p>Start planning your dream wedding by booking our services!</p>
+              <a href="service-booking.html" class="btn">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer-contacts">
+      <div class="container">
+        <div class="footer-contact-info">
+          <div class="footer-contact-card">
+            <h3>Everafter Events</h3>
+            <p><i class="fas fa-envelope"></i> Mahdihaque.24@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +880 1310 692122</p>
+            <p><i class="fas fa-map-marker-alt"></i> Sylhet, Bangladesh</p>
+          </div>
+          <div class="footer-contact-card">
+            <h3>Quick Links</h3>
+            <a href="index.html#home">Home</a>
+            <a href="index.html#service">Services</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#why-us">Why Us</a>
+            <a href="index.html#e-invite">E-Invites</a>
+          </div>
+          <div class="footer-contact-card">
+            <h3>Newsletter</h3>
+            <p>Subscribe for wedding tips and special offers</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Your Email" required />
+              <button type="submit" class="btn">Subscribe</button>
+            </form>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          &copy; 2024 EverafterEvents. All Rights Reserved by
+          <a href="#">Tahmid Haque Mahdi</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // ============================================
+      // PROFILE PAGE - IMAGE UPLOAD & EDITING
+      // ============================================
+
+      // --- Avatar Upload ---
+      document
+        .getElementById("avatar-upload")
+        .addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+              const img = document.getElementById("profile-avatar");
+              const placeholder = document.getElementById("avatar-placeholder");
+              img.src = event.target.result;
+              img.style.display = "block";
+              placeholder.style.display = "none";
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+
+      // --- Edit Toggle ---
+      let editingFields = {};
+
+      function toggleEdit(fieldId) {
+        const container = document.getElementById("field-" + fieldId);
+        const span = document.getElementById(fieldId + "-text");
+        const input = document.getElementById(fieldId + "-input");
+        const btn = container.querySelector(".edit-btn");
+
+        if (input.style.display === "none") {
+          span.style.display = "none";
+          input.style.display = "block";
+          input.focus();
+          editingFields[fieldId] = true;
+        } else {
+          saveField(fieldId);
+        }
+      }
+
+      function saveField(fieldId) {
+        const container = document.getElementById("field-" + fieldId);
+        const span = document.getElementById(fieldId + "-text");
+        const input = document.getElementById(fieldId + "-input");
+        const btn = container.querySelector(".edit-btn");
+
+        span.textContent = input.value;
+
+        if (fieldId === "full-name") {
+          document.getElementById("display-name").textContent = input.value;
+        }
+        if (fieldId === "email") {
+          document.getElementById("display-email").textContent = input.value;
+        }
+
+        span.style.display = "block";
+        input.style.display = "none";
+        delete editingFields[fieldId];
+      }
+
+      function cancelEdit() {
+        const fields = [
+          "full-name",
+          "email",
+          "phone",
+          "location",
+        ];
+        fields.forEach(function (fieldId) {
+          const container = document.getElementById("field-" + fieldId);
+          const span = document.getElementById(fieldId + "-text");
+          const input = document.getElementById(fieldId + "-input");
+
+          input.value = span.textContent;
+          span.style.display = "block";
+          input.style.display = "none";
+          delete editingFields[fieldId];
+        });
+      }
+
+      function saveProfile() {
+        const fields = Object.keys(editingFields);
+        fields.forEach(function (fieldId) {
+          saveField(fieldId);
+        });
+      }
+
+      // --- Toggle Receipt ---
+      function toggleReceipt(element) {
+        const card = element.closest(".receipt-card");
+        card.classList.toggle("active");
+      }
+
+      // --- Hide/Show Receipts ---
+      function toggleReceipts() {
+        const receipts = document.querySelectorAll(".receipt-card");
+        const noReceipts = document.getElementById("no-receipts");
+        const count = receipts.length;
+
+        if (count === 0) {
+          noReceipts.style.display = "block";
+          document.getElementById("receipt-count").textContent = "0 bookings";
+        } else {
+          noReceipts.style.display = "none";
+          document.getElementById("receipt-count").textContent =
+            count + " booking" + (count > 1 ? "s" : "");
+        }
+      }
+
+      // Initialize
+      toggleReceipts();
+
+      // Keyboard shortcut: Escape to cancel
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          cancelEdit();
+        }
+      });
+    </script>
+  </body>
+</html>

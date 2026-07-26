@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Your Wedding Services · EverafterEvents</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      rel="shortcut icon"
+      href="img/favicon.png"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav container">
+        <a href="index.html" class="logo">Everafter<span>Events</span></a>
+        <div class="navbar" id="navbar">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#service">Services</a>
+          <a href="index.html#about">About</a>
+          <a href="venue.html">Venues</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.html">Profile</a>
+        </div>
+        <button id="open-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        <button id="close-menu-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </nav>
+
+    <section class="page-hero">
+      <div class="container">
+        <h1>Plan Your Dream Wedding</h1>
+        <p>
+          Select your services, get a quote, and book everything in one place
+        </p>
+      </div>
+    </section>
+
+    <section class="booking-page">
+      <div class="container">
+        <div class="booking-wrapper">
+          <!-- BOOKING FORM -->
+          <div class="booking-form-side">
+            <h2 style="margin-bottom: 10px">Tell Us About Your Wedding</h2>
+            <p style="color: var(--text, #555); margin-bottom: 25px">
+              Fill in the details below and we'll create your personalized
+              package
+            </p>
+
+            <form id="booking-form">
+              <div class="form-group">
+                <label>Venue <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="venue-name"
+                  value="Radisson Blu Convention Center"
+                  class="venue-name-input"
+                  readonly
+                />
+                <p style="font-size: 0.8rem; color: #999; margin-top: 5px">
+                  <i class="fas fa-info-circle"></i> Venue selected from
+                  previous step
+                </p>
+              </div>
+
+              <!-- Services Selection -->
+              <div class="form-section-title">
+                <i class="fas fa-cogs"></i> Select Services
+              </div>
+
+              <div class="service-select-grid">
+                <label class="service-checkbox" data-price="800">
+                  <input
+                    type="checkbox"
+                    class="service-check individual-service"
+                    data-service="photography"
+                    data-price="800"
+                  />
+                  <span class="check-label"><i class="fas fa-camera"></i> Photography</span>
+                  <span class="check-price">$800</span>
+                </label>
+                <label class="service-checkbox" data-price="600">
+                  <input
+                    type="checkbox"
+                    class="service-check individual-service"
+                    data-service="videography"
+                    data-price="600"
+                  />
+                  <span class="check-label"><i class="fas fa-video"></i> Videography</span>
+                  <span class="check-price">$600</span>
+                </label>
+                <label class="service-checkbox" data-price="400">
+                  <input
+                    type="checkbox"
+                    class="service-check individual-service"
+                    data-service="beauty"
+                    data-price="400"
+                  />
+                  <span class="check-label"><i class="fas fa-brush"></i> Beauty &amp; Makeup</span>
+                  <span class="check-price">$400</span>
+                </label>
+                <label class="service-checkbox" data-price="500">
+                  <input
+                    type="checkbox"
+                    class="service-check individual-service"
+                    data-service="flowers"
+                    data-price="500"
+                  />
+                  <span class="check-label"><i class="fas fa-spa"></i> Wedding Flowers</span>
+                  <span class="check-price">$500</span>
+                </label>
+                <label class="service-checkbox" data-price="350">
+                  <input
+                    type="checkbox"
+                    class="service-check individual-service"
+                    data-service="cake"
+                    data-price="350"
+                  />
+                  <span class="check-label"><i class="fas fa-birthday-cake"></i> Wedding Cake</span>
+                  <span class="check-price">$350</span>
+                </label>
+                <label class="service-checkbox" data-price="300">
+                  <input
+                    type="checkbox"
+                    class="service-check individual-service"
+                    data-service="jewelry"
+                    data-price="300"
+                  />
+                  <span class="check-label"><i class="fas fa-gem"></i> Jewellery</span>
+                  <span class="check-price">$300</span>
+                </label>
+
+                <div class="divider" style="grid-column: 1 / -1">
+                  <span>— OR —</span>
+                </div>
+
+                <label class="service-checkbox full-planning" data-price="3500">
+                  <input
+                    type="checkbox"
+                    class="service-check"
+                    id="full-planning"
+                    data-service="full-planning"
+                    data-price="3500"
+                  />
+                  <span class="check-label"><i class="fas fa-list"></i> Full Wedding Planning</span>
+                  <span class="check-price">$3,500</span>
+                </label>
+              </div>
+
+              <!-- Special Requests -->
+              <div class="form-section-title">
+                <i class="fas fa-pen"></i> Special Requests
+              </div>
+
+              <div class="form-group">
+                <label>Additional Notes</label>
+                <textarea
+                  id="notes-input"
+                  placeholder="Tell us about your vision, theme, colors, or any special requirements..."
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Preferred Vendor (if any)</label>
+                <input
+                  type="text"
+                  id="vendor-input"
+                  placeholder="Any specific photographer, band, or vendor you prefer?"
+                />
+              </div>
+
+              <a href="payment.html" class="btn btn-block" id="proceed-btn">Proceed to Payment</a>
+            </form>
+          </div>
+
+          <!-- BOOKING SUMMARY -->
+          <div class="booking-summary" id="booking-summary">
+            <h3><i class="fas fa-receipt"></i> Your Quote</h3>
+
+            <div id="summary-services">
+              <p style="color: #999; text-align: center; padding: 20px 0">
+                Select services to see your quote
+              </p>
+            </div>
+
+            <div class="total-amount">
+              <span class="total-label">Total Package</span>
+              <span class="total-price" id="total-price">$0</span>
+            </div>
+
+            <div class="deposit-info">
+              <p>
+                💳 <strong>30% Deposit Required</strong> to confirm your booking
+              </p>
+              <p style="font-size: 0.85rem; margin-top: 5px">
+                Deposit: <strong id="deposit-amount">$0</strong>
+              </p>
+            </div>
+
+            <p
+              style="
+                font-size: 0.8rem;
+                color: #999;
+                text-align: center;
+                margin-top: 10px;
+              "
+            >
+              🔒 Secure card payment processed via Stripe
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer-contacts">
+      <div class="container">
+        <div class="footer-contact-info">
+          <div class="footer-contact-card">
+            <h3>Everafter Events</h3>
+            <p><i class="fas fa-envelope"></i> Mahdihaque.24@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +880 1310 692122</p>
+            <p><i class="fas fa-map-marker-alt"></i> Sylhet, Bangladesh</p>
+          </div>
+          <div class="footer-contact-card">
+            <h3>Quick Links</h3>
+            <a href="index.html#home">Home</a>
+            <a href="index.html#service">Services</a>
+            <a href="index.html#about">About</a>
+            <a href="venue.html">Venues</a>
+            <a href="contact.html">Contact</a>
+            <a href="profile.html">Profile</a>
+          </div>
+          <div class="footer-contact-card">
+            <h3>Newsletter</h3>
+            <p>Subscribe for wedding tips and special offers</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Your Email" required />
+              <button type="submit" class="btn">Subscribe</button>
+            </form>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          &copy; 2024 EverafterEvents. All Rights Reserved by
+          <a href="#">Tahmid Haque Mahdi</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

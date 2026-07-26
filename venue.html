@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Venues · EverafterEvents</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      rel="shortcut icon"
+      href="img/favicon.png"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav container">
+        <a href="index.html" class="logo">Everafter<span>Events</span></a>
+        <div class="navbar" id="navbar">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#service">Services</a>
+          <a href="index.html#about">About</a>
+          <a href="venue.html">Venues</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.html">Profile</a>
+        </div>
+        <button id="open-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        <button id="close-menu-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </nav>
+
+    <section class="page-hero">
+      <div class="container">
+        <h1>Find Your Perfect Venue</h1>
+        <p>Discover the best wedding venues across Bangladesh</p>
+      </div>
+    </section>
+
+    <section class="venue-page">
+      <div class="container">
+        <!-- Filter Section -->
+        <div class="venue-filters">
+          <div class="filter-group">
+            <label for="filter-division">Division</label>
+            <select id="filter-division">
+              <option value="all">All Divisions</option>
+              <option value="dhaka">Dhaka</option>
+              <option value="chittagong">Chittagong</option>
+              <option value="khulna">Khulna</option>
+              <option value="sylhet">Sylhet</option>
+              <option value="rajshahi">Rajshahi</option>
+              <option value="barishal">Barishal</option>
+              <option value="rangpur">Rangpur</option>
+              <option value="mymensingh">Mymensingh</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-type">Venue Type</label>
+            <select id="filter-type">
+              <option value="all">All Types</option>
+              <option value="convention-hall">Convention Hall</option>
+              <option value="wedding-center">Wedding Center</option>
+              <option value="party-center">Party Center</option>
+              <option value="resort">Resort</option>
+              <option value="banquet">Banquet Hall</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-capacity">Capacity</label>
+            <select id="filter-capacity">
+              <option value="all">Any Capacity</option>
+              <option value="0-200">Up to 200 guests</option>
+              <option value="200-500">200 - 500 guests</option>
+              <option value="500-1000">500 - 1000 guests</option>
+              <option value="1000+">1000+ guests</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>&nbsp;</label>
+            <button class="btn" id="reset-filters">
+              <i class="fas fa-undo"></i> Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Count -->
+        <div class="venue-results-count">
+          <span id="venue-count">40</span> venues found
+        </div>
+
+        <!-- Venue Grid -->
+        <div class="venue-page-grid" id="venue-grid">
+          <!-- Dhaka Division - 5 venues -->
+          <div
+            class="venue-card"
+            data-division="dhaka"
+            data-type="convention-hall"
+            data-capacity="500-1000"
+          >
+            <div class="venue-card-image">
+              <img src="img/conventionhall.avif" alt="Radisson Blu" />
+              <span class="venue-card-badge">Convention Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Radisson Blu Convention Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Dhaka
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 500-1000 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 2,00,000 - 5,00,000</span
+                >
+              </div>
+              <a href="venue-details.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="dhaka"
+            data-type="wedding-center"
+            data-capacity="500-1000"
+          >
+            <div class="venue-card-image">
+              <img src="img/weddingcenter.avif" alt="Sheraton" />
+              <span class="venue-card-badge">Wedding Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Sheraton Wedding Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Dhaka
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 500-1000 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,50,000 - 3,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="dhaka"
+            data-type="banquet"
+            data-capacity="500-1000"
+          >
+            <div class="venue-card-image">
+              <img src="img/banquethall.avif" alt="Pan Pacific" />
+              <span class="venue-card-badge">Banquet Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Pan Pacific Sonargaon</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Dhaka
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 500-1000 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 2,50,000 - 6,00,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="dhaka"
+            data-type="convention-hall"
+            data-capacity="1000+"
+          >
+            <div class="venue-card-image">
+              <img src="img/conventionhall.avif" alt="Dhaka Convention" />
+              <span class="venue-card-badge">Convention Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Dhaka Convention Hall</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Dhaka
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 1000+ guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 3,00,000 - 7,00,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="dhaka"
+            data-type="banquet"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/banquethall.avif" alt="Le Meridien" />
+              <span class="venue-card-badge">Banquet Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Le Meridien Banquet</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Dhaka
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,20,000 - 2,80,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <!-- Chittagong Division - 5 venues -->
+          <div
+            class="venue-card"
+            data-division="chittagong"
+            data-type="convention-hall"
+            data-capacity="500-1000"
+          >
+            <div class="venue-card-image">
+              <img src="img/conventionhall.avif" alt="Sea Pearl" />
+              <span class="venue-card-badge">Convention Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Sea Pearl Convention</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Chittagong
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 500-1000 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,50,000 - 3,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="chittagong"
+            data-type="wedding-center"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/weddingcenter.avif" alt="Agrabad" />
+              <span class="venue-card-badge">Wedding Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Agrabad Wedding Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Chittagong
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,00,000 - 2,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="chittagong"
+            data-type="banquet"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/banquethall.avif" alt="Park Avenue" />
+              <span class="venue-card-badge">Banquet Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Park Avenue Banquet</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Chittagong
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 80,000 - 2,00,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="chittagong"
+            data-type="party-center"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/partycenter.jpg" alt="Chittagong Club" />
+              <span class="venue-card-badge">Party Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Chittagong Club</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Chittagong
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,20,000 - 3,00,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="chittagong"
+            data-type="resort"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/resort.jpg" alt="Beach Paradise" />
+              <span class="venue-card-badge">Resort</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Beach Paradise Resort</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Cox's Bazar
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 2,00,000 - 5,00,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <!-- Khulna Division - 5 venues -->
+          <div
+            class="venue-card"
+            data-division="khulna"
+            data-type="convention-hall"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/conventionhall.avif" alt="Tiger Garden" />
+              <span class="venue-card-badge">Convention Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Tiger Garden Convention</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Khulna
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,00,000 - 2,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="khulna"
+            data-type="wedding-center"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/weddingcenter.avif" alt="Sundarbans" />
+              <span class="venue-card-badge">Wedding Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Sundarbans Wedding Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Khulna
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 80,000 - 2,00,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="khulna"
+            data-type="banquet"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/banquethall.avif" alt="City Palace" />
+              <span class="venue-card-badge">Banquet Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>City Palace Banquet</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Khulna
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 60,000 - 1,50,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="khulna"
+            data-type="party-center"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/partycenter.jpg" alt="Royal Party" />
+              <span class="venue-card-badge">Party Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Royal Party Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Khulna
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 70,000 - 1,80,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="khulna"
+            data-type="resort"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/resort.jpg" alt="Mongla Resort" />
+              <span class="venue-card-badge">Resort</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Mongla Resort</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Mongla
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,50,000 - 3,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <!-- Sylhet Division - 5 venues -->
+          <div
+            class="venue-card"
+            data-division="sylhet"
+            data-type="convention-hall"
+            data-capacity="500-1000"
+          >
+            <div class="venue-card-image">
+              <img src="img/conventionhall.avif" alt="Kushiara" />
+              <span class="venue-card-badge">Convention Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Kushiara Convention</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Sylhet
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 500-1000 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,50,000 - 3,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="sylhet"
+            data-type="wedding-center"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/weddingcenter.avif" alt="Tea Garden" />
+              <span class="venue-card-badge">Wedding Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Tea Garden Wedding Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Sylhet
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,00,000 - 2,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="sylhet"
+            data-type="banquet"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/banquethall.avif" alt="Grand Sultan" />
+              <span class="venue-card-badge">Banquet Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Grand Sultan Banquet</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Sylhet
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,20,000 - 3,00,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="sylhet"
+            data-type="resort"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/resort.jpg" alt="Jaflong" />
+              <span class="venue-card-badge">Resort</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Jaflong Resort</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Jaflong
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 2,00,000 - 4,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="sylhet"
+            data-type="party-center"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/partycenter.jpg" alt="Sylhet Party" />
+              <span class="venue-card-badge">Party Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Sylhet Party Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Sylhet
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 90,000 - 2,20,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <!-- Rajshahi Division - 5 venues -->
+          <div
+            class="venue-card"
+            data-division="rajshahi"
+            data-type="convention-hall"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/conventionhall.avif" alt="Grand River" />
+              <span class="venue-card-badge">Convention Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Grand River View</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Rajshahi
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,00,000 - 2,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="rajshahi"
+            data-type="wedding-center"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/weddingcenter.avif" alt="Rajshahi Wedding" />
+              <span class="venue-card-badge">Wedding Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Rajshahi Wedding Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Rajshahi
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 80,000 - 2,00,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="rajshahi"
+            data-type="banquet"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/banquethall.avif" alt="Greenview" />
+              <span class="venue-card-badge">Banquet Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Greenview Banquet</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Rajshahi
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 60,000 - 1,50,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="rajshahi"
+            data-type="party-center"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/partycenter.jpg" alt="Rajshahi Party" />
+              <span class="venue-card-badge">Party Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Rajshahi Party Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Rajshahi
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 70,000 - 1,80,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="rajshahi"
+            data-type="resort"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/resort.jpg" alt="Padma Resort" />
+              <span class="venue-card-badge">Resort</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Padma Resort</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Rajshahi
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,20,000 - 3,00,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <!-- Barishal Division - 5 venues -->
+          <div
+            class="venue-card"
+            data-division="barishal"
+            data-type="convention-hall"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/conventionhall.avif" alt="Grand Park" />
+              <span class="venue-card-badge">Convention Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Hotel Grand Park</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Barishal
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,00,000 - 2,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="barishal"
+            data-type="wedding-center"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/weddingcenter.avif" alt="Barishal Wedding" />
+              <span class="venue-card-badge">Wedding Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Barishal Wedding Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Barishal
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 80,000 - 2,00,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="barishal"
+            data-type="banquet"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/banquethall.avif" alt="Royal Banquet" />
+              <span class="venue-card-badge">Banquet Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Royal Banquet Hall</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Barishal
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 60,000 - 1,50,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="barishal"
+            data-type="party-center"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/partycenter.jpg" alt="Barishal Party" />
+              <span class="venue-card-badge">Party Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Barishal Party Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Barishal
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 50,000 - 1,20,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="barishal"
+            data-type="resort"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/resort.jpg" alt="Kuakata Resort" />
+              <span class="venue-card-badge">Resort</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Kuakata Beach Resort</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Kuakata
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,80,000 - 4,00,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <!-- Rangpur Division - 5 venues -->
+          <div
+            class="venue-card"
+            data-division="rangpur"
+            data-type="convention-hall"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/conventionhall.avif" alt="Rangpur Convention" />
+              <span class="venue-card-badge">Convention Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Rangpur Convention Hall</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Rangpur
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 90,000 - 2,20,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="rangpur"
+            data-type="wedding-center"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/weddingcenter.avif" alt="Rangpur Wedding" />
+              <span class="venue-card-badge">Wedding Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Rangpur Wedding Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Rangpur
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 70,000 - 1,80,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="rangpur"
+            data-type="banquet"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/banquethall.avif" alt="Rangpur Banquet" />
+              <span class="venue-card-badge">Banquet Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Rangpur Banquet Hall</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Rangpur
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 50,000 - 1,30,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="rangpur"
+            data-type="party-center"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/partycenter.jpg" alt="Rangpur Party" />
+              <span class="venue-card-badge">Party Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Rangpur Party Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Rangpur
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 40,000 - 1,00,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="rangpur"
+            data-type="resort"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/resort.jpg" alt="Teesta Resort" />
+              <span class="venue-card-badge">Resort</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Teesta Resort</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Rangpur
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,00,000 - 2,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <!-- Mymensingh Division - 5 venues -->
+          <div
+            class="venue-card"
+            data-division="mymensingh"
+            data-type="convention-hall"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/conventionhall.avif" alt="Mymensingh Convention" />
+              <span class="venue-card-badge">Convention Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Mymensingh Convention Hall</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Mymensingh
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 80,000 - 2,00,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="mymensingh"
+            data-type="wedding-center"
+            data-capacity="200-500"
+          >
+            <div class="venue-card-image">
+              <img src="img/weddingcenter.avif" alt="Mymensingh Wedding" />
+              <span class="venue-card-badge">Wedding Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Mymensingh Wedding Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Mymensingh
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> 200-500 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 70,000 - 1,80,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="mymensingh"
+            data-type="banquet"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/banquethall.avif" alt="Mymensingh Banquet" />
+              <span class="venue-card-badge">Banquet Hall</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Mymensingh Banquet Hall</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Mymensingh
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 50,000 - 1,20,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="mymensingh"
+            data-type="party-center"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/partycenter.jpg" alt="Mymensingh Party" />
+              <span class="venue-card-badge">Party Center</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Mymensingh Party Center</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Mymensingh
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span><i class="fas fa-taka-sign"></i> 40,000 - 1,00,000</span>
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+
+          <div
+            class="venue-card"
+            data-division="mymensingh"
+            data-type="resort"
+            data-capacity="0-200"
+          >
+            <div class="venue-card-image">
+              <img src="img/resort.jpg" alt="Brahmaputra Resort" />
+              <span class="venue-card-badge">Resort</span>
+            </div>
+            <div class="venue-card-content">
+              <h3>Brahmaputra Resort</h3>
+              <p class="venue-card-location">
+                <i class="fas fa-map-marker-alt"></i> Mymensingh
+              </p>
+              <div class="venue-card-details">
+                <span><i class="fas fa-users"></i> Up to 200 guests</span>
+                <span
+                  ><i class="fas fa-taka-sign"></i> 1,00,000 - 2,50,000</span
+                >
+              </div>
+              <a href="contact.html" class="btn">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer-contacts">
+      <div class="container">
+        <div class="footer-contact-info">
+          <div class="footer-contact-card">
+            <h3>Everafter Events</h3>
+            <p><i class="fas fa-envelope"></i> Mahdihaque.24@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +880 1310 692122</p>
+            <p><i class="fas fa-map-marker-alt"></i> Sylhet, Bangladesh</p>
+          </div>
+          <div class="footer-contact-card">
+            <h3>Quick Links</h3>
+            <a href="index.html#home">Home</a>
+            <a href="index.html#service">Services</a>
+            <a href="index.html#about">About</a>
+            <a href="venue.html">Venues</a>
+            <a href="contact.html">Contact</a>
+            <a href="profile.html">Profile</a>
+          </div>
+          <div class="footer-contact-card">
+            <h3>Newsletter</h3>
+            <p>Subscribe for wedding tips and special offers</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Your Email" required />
+              <button type="submit" class="btn">Subscribe</button>
+            </form>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          &copy; 2024 EverafterEvents. All Rights Reserved by
+          <a href="#">Tahmid Haque Mahdi</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

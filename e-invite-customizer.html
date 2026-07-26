@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Invitation Customizer · EverafterEvents</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      rel="shortcut icon"
+      href="img/favicon.png"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav container">
+        <a href="index.html" class="logo">Everafter<span>Events</span></a>
+        <div class="navbar" id="navbar">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#service">Services</a>
+          <a href="index.html#about">About</a>
+          <a href="venue.html">Venues</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.html">Profile</a>
+        </div>
+        <button id="open-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        <button id="close-menu-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </nav>
+
+    <section class="service-hero">
+      <div class="container">
+        <h1>E-Invitation Customizer</h1>
+        <p>Create and customize your perfect digital wedding invitation</p>
+      </div>
+    </section>
+
+    <section class="service-content">
+      <div class="container">
+        <div class="customizer-container">
+          <!-- Preview Side -->
+          <div class="invite-preview">
+            <h3 style="margin-bottom: 20px">Live Preview</h3>
+            <div class="invite-card" id="invite-card">
+              <div class="decorative-line" id="decorative-line"></div>
+              <div class="card-header" id="card-header">
+                <span class="to-text">— Your are Invited to —</span>
+              </div>
+              <div class="card-divider"></div>
+              <h2 id="card-title">The Celebration</h2>
+              <div class="sub-title" id="sub-title">of Love and Forever</div>
+              <div class="couple-names" id="couple-names">
+                Sarah <span class="ampersand">&</span> Raj
+              </div>
+              <div class="invite-details" id="invite-details">
+                <span class="detail-item">
+                  <span class="detail-value">Saturday, 15 June 2024</span>
+                </span>
+                <span class="detail-item">
+                  <span class="detail-value">Half Past Six in the Evening</span>
+                </span>
+                <span class="detail-item">
+                  <span class="detail-value">The Grand Palace, Sylhet</span>
+                </span>
+              </div>
+              <div class="extra-message" id="extra-message"></div>
+              <div class="watermark" id="watermark">EverafterEvents</div>
+            </div>
+
+            <div class="download-options">
+              <button class="btn" onclick="downloadInvite('png')">
+                <i class="fas fa-image"></i> Download PNG
+              </button>
+              <button class="btn" onclick="downloadInvite('pdf')">
+                <i class="fas fa-file-pdf"></i> Download PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Customization Controls -->
+          <div class="customize-controls">
+            <h3><i class="fas fa-sliders-h"></i> Customize Your Invitation</h3>
+
+            <div class="control-group">
+              <label>Select Template</label>
+              <div class="template-selector">
+                <div class="template-option active" data-template="classic">
+                  <span class="template-icon"
+                    ><i class="fas fa-scroll"></i
+                  ></span>
+                  <span class="template-name">Classic</span>
+                </div>
+                <div class="template-option" data-template="modern">
+                  <span class="template-icon"><i class="fas fa-gem"></i></span>
+                  <span class="template-name">Modern</span>
+                </div>
+                <div class="template-option" data-template="rustic">
+                  <span class="template-icon"><i class="fas fa-leaf"></i></span>
+                  <span class="template-name">Rustic</span>
+                </div>
+                <div class="template-option" data-template="elegant">
+                  <span class="template-icon"
+                    ><i class="fas fa-crown"></i
+                  ></span>
+                  <span class="template-name">Elegant</span>
+                </div>
+                <div class="template-option" data-template="minimal">
+                  <span class="template-icon"
+                    ><i class="fas fa-arrow-right"></i
+                  ></span>
+                  <span class="template-name">Minimal</span>
+                </div>
+                <div class="template-option" data-template="floral">
+                  <span class="template-icon"><i class="fas fa-spa"></i></span>
+                  <span class="template-name">Floral</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="coupleName">Couple's Names</label>
+              <input type="text" id="coupleName" value="Sarah & Raj" />
+            </div>
+
+            <div class="control-group">
+              <label for="eventTitle">Event Title</label>
+              <input type="text" id="eventTitle" value="The Celebration" />
+            </div>
+
+            <div class="control-group">
+              <label for="subTitle">Subtitle</label>
+              <input type="text" id="subTitle" value="of Love & Forever" />
+            </div>
+
+            <div class="control-group">
+              <label for="eventDate">Event Date</label>
+              <input
+                type="text"
+                id="eventDate"
+                value="Saturday, 15 June 2024"
+              />
+            </div>
+
+            <div class="control-group">
+              <label for="eventTime">Event Time</label>
+              <input
+                type="text"
+                id="eventTime"
+                value="Half Past Six in the Evening"
+              />
+            </div>
+
+            <div class="control-group">
+              <label for="eventVenue">Venue</label>
+              <input
+                type="text"
+                id="eventVenue"
+                value="The Grand Palace, Sylhet"
+              />
+            </div>
+
+            <div class="control-group">
+              <label>Card Background Color</label>
+              <div class="color-options">
+                <input type="color" id="bgColor" value="#ffffff" />
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>Primary Color</label>
+              <div class="color-options">
+                <input type="color" id="primaryColor" value="#8e44ad" />
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="additionalText">Additional Message</label>
+              <textarea
+                id="additionalText"
+                placeholder="Add a special message for your guests..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer-contacts">
+      <div class="container">
+        <div class="footer-contact-info">
+          <div class="footer-contact-card">
+            <h3>Everafter Events</h3>
+            <p><i class="fas fa-envelope"></i> Mahdihaque.24@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +880 1310 692122</p>
+            <p><i class="fas fa-map-marker-alt"></i> Sylhet, Bangladesh</p>
+          </div>
+          <div class="footer-contact-card">
+            <h3>Quick Links</h3>
+            <a href="index.html#home">Home</a>
+            <a href="index.html#service">Services</a>
+            <a href="index.html#about">About</a>
+            <a href="venue.html">Venues</a>
+            <a href="contact.html">Contact</a>
+            <a href="profile.html">Profile</a>
+          </div>
+          <div class="footer-contact-card">
+            <h3>Newsletter</h3>
+            <p>Subscribe for wedding tips and special offers</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Your Email" required />
+              <button type="submit" class="btn">Subscribe</button>
+            </form>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          &copy; 2024 EverafterEvents. All Rights Reserved by
+          <a href="#">Tahmid Haque Mahdi</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
