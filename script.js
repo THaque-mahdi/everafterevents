@@ -4,25 +4,67 @@
 
 document.addEventListener("DOMContentLoaded", function () {
   // ==========================================
-  // 1. MOBILE MENU TOGGLE
-  // ==========================================
-  const menu = document.getElementById("navbar");
-  const openBtn = document.getElementById("open-menu-btn");
-  const closeBtn = document.getElementById("close-menu-btn");
+// 1. MOBILE MENU TOGGLE
+// ==========================================
+const menu = document.getElementById('navbar');
+const openBtn = document.getElementById('open-menu-btn');
+const closeBtn = document.getElementById('close-menu-btn');
 
-  if (openBtn && closeBtn && menu) {
-    openBtn.addEventListener("click", function () {
-      menu.classList.add("active");
-      openBtn.style.display = "none";
-      closeBtn.style.display = "inline-block";
+if (openBtn && closeBtn && menu) {
+    openBtn.addEventListener('click', function() {
+        menu.classList.add('active');
+        openBtn.style.display = 'none';
+        closeBtn.style.display = 'inline-block';
     });
 
-    closeBtn.addEventListener("click", function () {
-      menu.classList.remove("active");
-      openBtn.style.display = "inline-block";
-      closeBtn.style.display = "none";
+    closeBtn.addEventListener('click', function() {
+        menu.classList.remove('active');
+        openBtn.style.display = 'inline-block';
+        closeBtn.style.display = 'none';
     });
-  }
+}
+
+// Fix: Close menu on window resize (when going from mobile to desktop)
+window.addEventListener('resize', function() {
+    const windowWidth = window.innerWidth;
+    if (windowWidth > 992) {
+        if (menu) {
+            menu.classList.remove('active');
+        }
+        if (openBtn) {
+            openBtn.style.display = 'none';
+        }
+        if (closeBtn) {
+            closeBtn.style.display = 'none';
+        }
+    } else {
+        // On mobile, show hamburger menu, hide close button
+        if (openBtn && !menu.classList.contains('active')) {
+            openBtn.style.display = 'inline-block';
+        }
+        if (closeBtn && !menu.classList.contains('active')) {
+            closeBtn.style.display = 'none';
+        }
+    }
+});
+
+// Fix: Handle orientation change
+window.addEventListener('orientationchange', function() {
+    setTimeout(function() {
+        const windowWidth = window.innerWidth;
+        if (windowWidth > 992) {
+            if (menu) {
+                menu.classList.remove('active');
+            }
+            if (openBtn) {
+                openBtn.style.display = 'none';
+            }
+            if (closeBtn) {
+                closeBtn.style.display = 'none';
+            }
+        }
+    }, 300);
+});
 
   // ==========================================
   // 2. FAQ TOGGLE
@@ -739,14 +781,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (saved) {
         todos = JSON.parse(saved);
       } else {
-        // Default sample todos
-        todos = [
-          { id: 1, text: "Book wedding venue", completed: true },
-          { id: 2, text: "Hire photographer", completed: true },
-          { id: 3, text: "Order wedding cake", completed: false },
-          { id: 4, text: "Send invitations", completed: false },
-          { id: 5, text: "Finalize guest list", completed: false },
-        ];
+        // NO predefined tasks - start with empty array
+        todos = [];
         saveTodos();
       }
       renderTodos();
@@ -766,25 +802,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (todos.length === 0) {
         todoList.innerHTML = `
-                    <div class="todo-empty">
-                        <i class="fas fa-check-double"></i>
-                        <p>All tasks complete!<br><span style="font-size: 0.85rem; color: #bbb;">Add a new task to get started</span></p>
-                    </div>
-                `;
+                <div class="todo-empty">
+                    <i class="fas fa-check-double"></i>
+                    <p>All tasks complete! 🎉<br><span style="font-size: 0.85rem; color: #bbb;">Add a new task to get started</span></p>
+                </div>
+            `;
       } else {
         let html = "";
         todos.forEach(function (todo) {
           const checked = todo.completed ? "checked" : "";
           const completedClass = todo.completed ? "completed" : "";
           html += `
-                        <li class="todo-item ${completedClass}" data-id="${todo.id}">
-                            <input type="checkbox" class="todo-check" ${checked} onchange="toggleTodo(${todo.id})" />
-                            <span class="todo-text">${todo.text}</span>
-                            <button class="todo-delete" onclick="deleteTodo(${todo.id})">
-                                <i class="fas fa-times"></i>
-                            </button>
-                        </li>
-                    `;
+                    <li class="todo-item ${completedClass}" data-id="${todo.id}">
+                        <input type="checkbox" class="todo-check" ${checked} onchange="toggleTodo(${todo.id})" />
+                        <span class="todo-text">${todo.text}</span>
+                        <button class="todo-delete" onclick="deleteTodo(${todo.id})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </li>
+                `;
         });
         todoList.innerHTML = html;
       }
@@ -867,60 +903,4 @@ document.addEventListener("DOMContentLoaded", function () {
     // Initialize
     loadTodos();
   }
-
-  // ==========================================
-  // QR CODE DOWNLOAD FUNCTION
-  // ==========================================
-
-  function downloadQR() {
-    const qrImg = document.getElementById("qr-code-image");
-    if (!qrImg) return;
-
-    const btn = document.getElementById("download-qr-btn");
-    const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
-    btn.disabled = true;
-
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
-
-    const img = new Image();
-    img.crossOrigin = "Anonymous";
-    img.onload = function () {
-      canvas.width = img.width;
-      canvas.height = img.height;
-      ctx.drawImage(img, 0, 0);
-
-      const link = document.createElement("a");
-      link.download = "everafterevents-qr-code.png";
-      link.href = canvas.toDataURL("image/png");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      btn.innerHTML = originalText;
-      btn.disabled = false;
-    };
-
-    img.onerror = function () {
-      const link = document.createElement("a");
-      link.download = "everafterevents-qr-code.jpeg";
-      link.href = qrImg.src;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      btn.innerHTML = originalText;
-      btn.disabled = false;
-    };
-
-    img.src = qrImg.src;
-  }
-
-  // Event listener
-  document.addEventListener("DOMContentLoaded", function () {
-    const downloadBtn = document.getElementById("download-qr-btn");
-    if (downloadBtn) {
-      downloadBtn.addEventListener("click", downloadQR);
-    }
-  });
 });
